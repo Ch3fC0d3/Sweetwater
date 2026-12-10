@@ -1,4 +1,4 @@
-exports.handler = async function (event, context) {
+export const handler = async function (event, context) {
   const apiKey = process.env.NEWS_API_KEY;
 
   if (!apiKey) {
