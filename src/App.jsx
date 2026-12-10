@@ -329,9 +329,6 @@ function SweetwaterHeliumPage() {
             <a href="#proposal" className="hover:text-white">
               Overview
             </a>
-            <a href="#locations" className="hover:text-white">
-              Locations
-            </a>
             <a href="#facts" className="hover:text-white">
               Facts
             </a>
@@ -355,6 +352,9 @@ function SweetwaterHeliumPage() {
             </a>
             <a href="#gallery" className="hover:text-white">
               Gallery
+            </a>
+            <a href="#locations" className="hover:text-white">
+              Locations
             </a>
             <a href="#news" className="hover:text-white">
               News
@@ -440,92 +440,6 @@ function SweetwaterHeliumPage() {
               <li>Trust-funded well plugging & full restoration at end of life.</li>
             </ul>
           </div>
-        </div>
-      </section>
-
-      {/* PROPOSED WELL LOCATIONS */}
-      <section id="locations" className="border-y border-white/10 bg-[#13171C] reveal">
-        <div className="mx-auto max-w-7xl px-6 py-16">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-400">Project locations</p>
-            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">Explore the proposed well sites</h2>
-            <p className="mt-4 text-slate-300">
-              See the landscape around each proposed injection well. The blue circle extends one-half mile from the well point.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(260px,0.7fr)]">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#1E2530] shadow-xl">
-              <div className="relative aspect-square overflow-hidden bg-slate-800" aria-label={`Satellite map of ${selectedLocation.name} with a half-mile radius around the proposed injection well`} role="img">
-                <div
-                  className="absolute inset-0 transition-transform duration-200"
-                  style={{ transform: `scale(${mapZoom})` }}
-                >
-                  <img
-                    src={selectedLocation.image}
-                    alt=""
-                    className="absolute inset-0 h-full w-full object-cover"
-                    loading="lazy"
-                  />
-                  <svg className="absolute inset-0 h-full w-full" viewBox="0 0 768 768" aria-hidden="true">
-                    <circle cx="384" cy="384" r={selectedLocation.radiusPixels} fill="#00b2dd" fillOpacity="0.13" stroke="#00b9e5" strokeWidth="4" />
-                    <circle cx="384" cy="384" r="7" fill="#123c46" stroke="white" strokeWidth="3" />
-                  </svg>
-                </div>
-                <span className="absolute bottom-4 left-4 rounded-full bg-[#13171C]/85 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur">
-                  0.5-mile radius · North ↑
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-4 text-sm text-slate-400">
-                <span>Imagery: Esri World Imagery and contributors</span>
-                <label className="flex items-center gap-3 text-slate-200">
-                  Zoom
-                  <input
-                    type="range"
-                    min="1"
-                    max="1.8"
-                    step="0.1"
-                    value={mapZoom}
-                    onChange={(event) => setMapZoom(Number(event.target.value))}
-                    aria-label="Zoom the site map"
-                    className="w-28 accent-cyan-400"
-                  />
-                </label>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              {projectLocations.map((location) => (
-                <button
-                  key={location.slug}
-                  type="button"
-                  onClick={() => { setSelectedLocation(location); setMapZoom(1); }}
-                  aria-pressed={selectedLocation.slug === location.slug}
-                  className={`rounded-xl border px-5 py-4 text-left transition ${selectedLocation.slug === location.slug ? "border-cyan-400 bg-cyan-950/40" : "border-white/10 bg-[#1E2530] hover:border-cyan-400/50"}`}
-                >
-                  <strong className="block text-lg text-slate-100">{location.name}</strong>
-                  <span className="mt-1 block text-sm text-slate-400">{location.well}</span>
-                </button>
-              ))}
-              <div className="mt-2 rounded-xl border border-white/10 bg-[#1E2530] p-5">
-                <p className="font-semibold text-slate-100">{selectedLocation.name} injection well</p>
-                <p className="mt-2 text-sm text-slate-300">
-                  Proposed location: {selectedLocation.latitude.toFixed(6)}, {selectedLocation.longitude.toFixed(6)}
-                </p>
-                <a
-                  href={`https://www.google.com/maps?q=${selectedLocation.latitude},${selectedLocation.longitude}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200"
-                >
-                  Open location in Google Maps
-                </a>
-              </div>
-            </div>
-          </div>
-          <p className="mt-5 max-w-4xl text-sm leading-relaxed text-slate-400">
-            Planning visualization based on proposed well coordinates in the August 2026 injection packets. The circles are measured from the well points; they do not show pad, grazing, or property boundaries. Final locations and land interests require confirmation.
-          </p>
         </div>
       </section>
 
@@ -795,6 +709,92 @@ function SweetwaterHeliumPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* PROPOSED WELL LOCATIONS */}
+      <section id="locations" className="border-y border-white/10 bg-[#13171C] reveal">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-400">Project locations</p>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">Explore the proposed well sites</h2>
+            <p className="mt-4 text-slate-300">
+              See the landscape around each proposed injection well. The blue circle extends one-half mile from the well point.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(260px,0.7fr)]">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#1E2530] shadow-xl">
+              <div className="relative aspect-square overflow-hidden bg-slate-800" aria-label={`Satellite map of ${selectedLocation.name} with a half-mile radius around the proposed injection well`} role="img">
+                <div
+                  className="absolute inset-0 transition-transform duration-200"
+                  style={{ transform: `scale(${mapZoom})` }}
+                >
+                  <img
+                    src={selectedLocation.image}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                  <svg className="absolute inset-0 h-full w-full" viewBox="0 0 768 768" aria-hidden="true">
+                    <circle cx="384" cy="384" r={selectedLocation.radiusPixels} fill="#00b2dd" fillOpacity="0.13" stroke="#00b9e5" strokeWidth="4" />
+                    <circle cx="384" cy="384" r="7" fill="#123c46" stroke="white" strokeWidth="3" />
+                  </svg>
+                </div>
+                <span className="absolute bottom-4 left-4 rounded-full bg-[#13171C]/85 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur">
+                  0.5-mile radius · North ↑
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-4 text-sm text-slate-400">
+                <span>Imagery: Esri World Imagery and contributors</span>
+                <label className="flex items-center gap-3 text-slate-200">
+                  Zoom
+                  <input
+                    type="range"
+                    min="1"
+                    max="1.8"
+                    step="0.1"
+                    value={mapZoom}
+                    onChange={(event) => setMapZoom(Number(event.target.value))}
+                    aria-label="Zoom the site map"
+                    className="w-28 accent-cyan-400"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              {projectLocations.map((location) => (
+                <button
+                  key={location.slug}
+                  type="button"
+                  onClick={() => { setSelectedLocation(location); setMapZoom(1); }}
+                  aria-pressed={selectedLocation.slug === location.slug}
+                  className={`rounded-xl border px-5 py-4 text-left transition ${selectedLocation.slug === location.slug ? "border-cyan-400 bg-cyan-950/40" : "border-white/10 bg-[#1E2530] hover:border-cyan-400/50"}`}
+                >
+                  <strong className="block text-lg text-slate-100">{location.name}</strong>
+                  <span className="mt-1 block text-sm text-slate-400">{location.well}</span>
+                </button>
+              ))}
+              <div className="mt-2 rounded-xl border border-white/10 bg-[#1E2530] p-5">
+                <p className="font-semibold text-slate-100">{selectedLocation.name} injection well</p>
+                <p className="mt-2 text-sm text-slate-300">
+                  Proposed location: {selectedLocation.latitude.toFixed(6)}, {selectedLocation.longitude.toFixed(6)}
+                </p>
+                <a
+                  href={`https://www.google.com/maps?q=${selectedLocation.latitude},${selectedLocation.longitude}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200"
+                >
+                  Open location in Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+          <p className="mt-5 max-w-4xl text-sm leading-relaxed text-slate-400">
+            Planning visualization based on proposed well coordinates in the August 2026 injection packets. The circles are measured from the well points; they do not show pad, grazing, or property boundaries. Final locations and land interests require confirmation.
+          </p>
         </div>
       </section>
 
