@@ -651,7 +651,6 @@ function SweetwaterHeliumPage() {
       <section id="gallery" className="bg-[#1E2530] border-y border-white/10 reveal">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Project gallery</h2>
-          <p className="mt-2 text-slate-400">Swap these placeholders with your actual images or diagrams.</p>
           <div className="mt-6 grid md:grid-cols-3 gap-4">
             {[
               { src: "/images/plant-enclosed.png", caption: "Low-noise plant enclosure (concept)" },
