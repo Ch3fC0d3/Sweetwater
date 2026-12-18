@@ -44,8 +44,8 @@ const documents = [
   {
     slug: "chapter-proposal",
     title: "Navajo Nation Chapters Proposal",
-    description: "Complete 26-page proposal covering the project, operating approach, community benefits, and environmental commitments.",
-    pages: 26,
+    description: "Complete 22-page proposal covering the project, operating approach, community benefits, and environmental commitments.",
+    pages: 22,
     file: "/documents/chapter-proposal.pdf",
     cover: "/documents/covers/chapter-proposal.jpg",
   },
